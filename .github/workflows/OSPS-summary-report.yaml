@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup environment
         run: |
@@ -245,7 +247,7 @@ jobs:
 
       - name: Generate combined attestation
         run: |
-          RESULT=${{ steps.summary.outputs.result }}
+          RESULT=${STEPS_SUMMARY_OUTPUTS_RESULT}
           RESULT_TEXT=$([ "$RESULT" == "0" ] && echo "pass" || echo "fail")
           
           cat > osps-summary-attestation.json << EOF
@@ -267,6 +269,8 @@ jobs:
           }
           EOF
         shell: bash
+        env:
+          STEPS_SUMMARY_OUTPUTS_RESULT: ${{ steps.summary.outputs.result }}
 
       - name: Upload summary attestation
         uses: actions/upload-artifact@v3

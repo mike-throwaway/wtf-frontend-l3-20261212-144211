@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up GitHub CLI
         run: |
@@ -69,7 +71,7 @@ jobs:
 
       - name: Generate attestation for AC-01
         run: |
-          RESULT=${{ steps.ac-01-check.outputs.result }}
+          RESULT=${STEPS_AC_01_CHECK_OUTPUTS_RESULT}
           RESULT_TEXT=$([ "$RESULT" == "0" ] && echo "pass" || echo "fail")
           
           cat > attestations/osps-ac-01-attestation.json << EOF
@@ -91,6 +93,8 @@ jobs:
           }
           EOF
         shell: bash
+        env:
+          STEPS_AC_01_CHECK_OUTPUTS_RESULT: ${{ steps.ac-01-check.outputs.result }}
       
       - name: Check Default Permissions (OSPS-AC-02)
         id: ac-02-check
@@ -125,7 +129,7 @@ jobs:
 
       - name: Generate attestation for AC-02
         run: |
-          RESULT=${{ steps.ac-02-check.outputs.result }}
+          RESULT=${STEPS_AC_02_CHECK_OUTPUTS_RESULT}
           RESULT_TEXT=$([ "$RESULT" == "0" ] && echo "pass" || echo "fail")
           
           cat > attestations/osps-ac-02-attestation.json << EOF
@@ -147,6 +151,8 @@ jobs:
           }
           EOF
         shell: bash
+        env:
+          STEPS_AC_02_CHECK_OUTPUTS_RESULT: ${{ steps.ac-02-check.outputs.result }}
 
       - name: Check Branch Protection (OSPS-AC-03)
         id: ac-03-check
@@ -197,7 +203,7 @@ jobs:
 
       - name: Generate attestation for AC-03
         run: |
-          RESULT=${{ steps.ac-03-check.outputs.result }}
+          RESULT=${STEPS_AC_03_CHECK_OUTPUTS_RESULT}
           RESULT_TEXT=$([ "$RESULT" == "0" ] && echo "pass" || echo "fail")
           
           cat > attestations/osps-ac-03-attestation.json << EOF
@@ -219,6 +225,8 @@ jobs:
           }
           EOF
         shell: bash
+        env:
+          STEPS_AC_03_CHECK_OUTPUTS_RESULT: ${{ steps.ac-03-check.outputs.result }}
       
       - name: Check CI/CD Permissions (OSPS-AC-04)
         id: ac-04-check
@@ -293,7 +301,7 @@ jobs:
 
       - name: Generate attestation for AC-04
         run: |
-          RESULT=${{ steps.ac-04-check.outputs.result }}
+          RESULT=${STEPS_AC_04_CHECK_OUTPUTS_RESULT}
           RESULT_TEXT=$([ "$RESULT" == "0" ] && echo "pass" || echo "fail")
           
           cat > attestations/osps-ac-04-attestation.json << EOF
@@ -315,6 +323,8 @@ jobs:
           }
           EOF
         shell: bash
+        env:
+          STEPS_AC_04_CHECK_OUTPUTS_RESULT: ${{ steps.ac-04-check.outputs.result }}
       
       - name: Upload attestations
         uses: actions/upload-artifact@v4

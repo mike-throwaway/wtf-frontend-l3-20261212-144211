@@ -1,0 +1,51 @@
+# Contributing to wtf-frontend-l3-20261212-144211
+
+Thank you for your interest in contributing! This document provides guidelines
+for contributing to this project.
+
+## Code of Conduct
+
+Please read and follow our Code of Conduct to keep our community approachable
+and respectable.
+
+## Getting Started
+
+1. Fork the repository
+2. Clone your fork: `git clone https://github.com/YOUR-USERNAME/wtf-frontend-l3-20261212-144211.git`
+3. Create a branch: `git checkout -b feature/your-feature-name`
+4. Make your changes
+
+5. Run tests: TODO: No test command was found. This project's test command has not been identified.
+
+6. Commit your changes with a clear message
+7. Push to your fork: `git push origin feature/your-feature-name`
+8. Open a Pull Request
+
+## Pull Request Guidelines
+
+- Ensure your code follows the existing style
+- Include tests for new functionality
+- Update documentation as needed
+- Keep PRs focused on a single change
+- Write clear commit messages
+
+## Reporting Issues
+
+- Search existing issues before creating a new one
+- Use the issue templates when available
+- Provide as much context as possible
+
+## Development Setup
+
+```bash
+# Clone the repository
+git clone https://github.com/mike-throwaway/wtf-frontend-l3-20261212-144211.git
+cd wtf-frontend-l3-20261212-144211
+
+# Install dependencies
+# (Add project-specific setup instructions here)
+```
+
+## Questions?
+
+Feel free to open an issue for any questions about contributing.
