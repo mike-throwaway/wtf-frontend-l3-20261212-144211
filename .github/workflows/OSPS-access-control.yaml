@@ -327,7 +327,7 @@ jobs:
           STEPS_AC_04_CHECK_OUTPUTS_RESULT: ${{ steps.ac-04-check.outputs.result }}
       
       - name: Upload attestations
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: osps-ac-attestations
           path: attestations/
