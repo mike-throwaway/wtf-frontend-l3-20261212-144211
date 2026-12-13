@@ -1,0 +1,24 @@
+# .project/project.yaml - CNCF Project Configuration
+# https://github.com/cncf/automation/tree/main/utilities/dot-project
+#
+# This file contains standard CNCF .project fields.
+# Extension fields are in separate files (darnit.yaml, etc.)
+
+name: wtf-frontend
+documentation:
+  support:
+    path: SUPPORT.md
+  architecture:
+    path: ARCHITECTURE.md
+governance:
+  governance_doc:
+    path: GOVERNANCE.md
+  contributing:
+    path: CONTRIBUTING.md
+  codeowners:
+    path: CODEOWNERS
+security:
+  threat_model:
+    path: docs/threatmodel/SUMMARY.md
+  policy:
+    path: SECURITY.md

@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "repository": "mike-throwaway/wtf-frontend-l3-20261212-144211",
+    "scan_date": "2026-12-12",
+    "languages": [
+      "javascript",
+      "typescript",
+      "yaml"
+    ],
+    "files_scanned": 13,
+    "opengrep_available": true
+  },
+  "findings": [],
+  "entry_points": [],
+  "data_stores": [],
+  "file_scan_stats": {
+    "total_files_seen": 32,
+    "excluded_dir_count": 3,
+    "unsupported_file_count": 19,
+    "in_scope_files": 13,
+    "by_language": {
+      "javascript": 4,
+      "yaml": 8,
+      "typescript": 1
+    },
+    "shallow_mode": false,
+    "shallow_threshold": 500,
+    "oversized_file_count": 0,
+    "max_file_bytes": 1000000
+  }
+}
