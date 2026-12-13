@@ -1,33 +1,59 @@
 # Dependency Management
 
-## Policy
+## Selection
 
-wtf-frontend-l3-20261212-144211 manages dependencies with the following principles:
-- Dependencies are kept to a minimum
-- All dependencies must have compatible licenses
-- Dependencies are regularly updated
+wtf-frontend depends on npm packages declared in `package.json`:
 
-## Update Cadence
+- **Runtime** (bundled into the deployed site): `vue`, `@headlessui/vue`,
+  `@flavorly/vanilla-components`, `@popperjs/core`, `@yaireo/tagify`, and the
+  `@tailwindcss/*` plugins.
+- **Build-time only**: `vite`, `@vitejs/plugin-vue`, `tailwindcss`,
+  `postcss`, `autoprefixer`.
 
-- **Security patches**: Applied as soon as possible (within 48 hours for critical)
-- **Minor updates**: Reviewed and applied monthly
-- **Major updates**: Evaluated for compatibility and applied quarterly
+Before a new dependency is added, the pull request must say why it is
+needed. The dependency must:
 
-## Vulnerability Response
+- be actively maintained (recent releases, issues being answered),
+- have a licence compatible with Apache-2.0 (MIT, BSD, ISC, Apache-2.0, or
+  similar permissive licences; no copyleft licences in runtime
+  dependencies),
+- not duplicate functionality already provided by an existing dependency.
 
-When a vulnerability is discovered in a dependency:
-1. Assess the impact on this project
-2. Apply the fix or upgrade within the timeframe based on severity:
-   - **Critical**: 48 hours
-   - **High**: 7 days
-   - **Medium**: 30 days
-   - **Low**: Next scheduled update
-3. If no fix is available, evaluate workarounds or alternative dependencies
+Runtime dependencies run on the site's origin with full access to its
+`localStorage`, so they get more scrutiny than build-time tools.
 
-## Tools
+## Obtaining
 
+- Dependencies are installed from the public npm registry.
+- `package-lock.json` is committed and pins exact versions and integrity
+  hashes. CI installs with `npm ci`, which fails if the lockfile and
+  `package.json` disagree.
+- GitHub Actions used in workflows are referenced by tag and updated through
+  Dependabot.
 
-- TODO: No Dependabot or Renovate configuration was found. Add that configuration before linking to it.
+## Tracking and Updates
 
+[Dependabot](../.github/dependabot.yml) checks weekly for updates to npm
+packages and GitHub Actions and opens pull requests. They go through the
+same review and required checks as any other change.
 
-- TODO: No SCA workflow was found. Document dependency scanning or review without linking to a missing workflow file.
+## Remediation Thresholds
+
+When a vulnerability or licence problem is found in a dependency, through
+Dependabot, `npm audit`, or a report:
+
+| Severity | Remediate within |
+|----------|------------------|
+| Critical | 48 hours |
+| High | 7 days |
+| Medium | 30 days |
+| Low | Next routine update |
+
+A licence violation in a runtime dependency is treated as High.
+
+If no fixed version exists, the maintainer assesses whether the vulnerable
+code is reachable in this app, then either replaces the dependency, applies a
+workaround, or records the decision to accept the risk in the tracking issue.
+
+Before a change is deployed, known Critical or High findings must be
+resolved or explicitly accepted in the pull request.

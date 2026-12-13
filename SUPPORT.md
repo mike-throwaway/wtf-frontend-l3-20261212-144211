@@ -2,56 +2,49 @@
 
 ## Getting Help
 
-Thanks for using wtf-frontend-l3-20261212-144211! Here are some ways to get help:
+- [README](README.md): project overview
+- [ARCHITECTURE.md](ARCHITECTURE.md): how the app is put together
+- [CONTRIBUTING.md](CONTRIBUTING.md): development setup and PR requirements
+- [docs/](docs/): testing, dependencies, threat model
 
-### Documentation
+## Issues
 
+For bugs or feature requests:
 
-- [README](README.md) — project overview and quickstart
+1. Search [existing issues](https://github.com/mike-throwaway/wtf-frontend-l3-20261212-144211/issues).
+2. If none match, [open a new issue](https://github.com/mike-throwaway/wtf-frontend-l3-20261212-144211/issues/new)
+   with the details listed in [CONTRIBUTING.md](CONTRIBUTING.md#reporting-bugs).
 
-
-- [docs/](docs/) — architecture, guides, and policy documents
-
-
-- [Contributing Guide](CONTRIBUTING.md) — how to contribute
-
-
-### Issues
-
-If you've found a bug or have a feature request:
-1. Search [existing issues](https://github.com/mike-throwaway/wtf-frontend-l3-20261212-144211/issues) first
-2. If not found, [open a new issue](https://github.com/mike-throwaway/wtf-frontend-l3-20261212-144211/issues/new)
-
-### Security Issues
-
-**Please do not report security vulnerabilities through public issues.**
-
-
-See our [Security Policy](SECURITY.md) for responsible disclosure instructions.
-
+**Do not report security vulnerabilities in public issues.** See
+[SECURITY.md](SECURITY.md).
 
 ## Response Times
 
-This is an open source project. Response times may vary based on
-maintainer availability. We appreciate your patience!
+The project is maintained by one person on a volunteer basis. Issues are
+typically triaged within two weeks; security reports follow the timeline in
+[SECURITY.md](SECURITY.md).
 
-## Contributing
+## Support Scope and Duration
 
+wtf-frontend is a continuously deployed website, not a versioned package. It
+has no numbered releases; the deployed site is always built from the latest
+commit on `main`.
 
-Want to help improve wtf-frontend-l3-20261212-144211? See our [Contributing Guide](CONTRIBUTING.md).
+| What | Status | Support duration |
+|------|--------|------------------|
+| `main` / the deployed GitHub Pages site | Active | Supported for as long as the project is maintained |
+| Older commits, forks, and self-hosted copies | Unsupported | No fixes; update to the latest `main` |
 
-
-## Support Scope
-
-| Version | Status | Support Duration |
-|---------|--------|------------------|
-| latest  | Active | Current release  |
-
-Support includes bug fixes and security patches for supported versions.
+Support means bug fixes and security fixes, delivered by merging to `main`
+and redeploying.
 
 ## End of Support
 
-When a version reaches end of life (EOL):
-- A deprecation notice will be added to release notes
-- A minimum of 30 days notice will be given before support ends
-- Users are encouraged to upgrade to a supported version
+If the project is ever discontinued:
+
+- the README will say so and the repository will be archived,
+- at least 30 days' notice will be given in the README before archiving,
+- no further fixes, including security fixes, will be made after archiving.
+
+If numbered releases are introduced later, this section will be updated with
+per-version support windows.

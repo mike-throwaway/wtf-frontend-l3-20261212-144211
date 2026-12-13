@@ -1,68 +1,63 @@
 # Security Policy
 
+## Scope
+
+This policy covers the wtf-frontend source in this repository and the site
+deployed from it to GitHub Pages. The app is a static, client-side Vue
+application; tasting notes are stored only in the visitor's browser
+(`localStorage`). See [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Supported Versions
 
-| Version | Supported          |
-| ------- | ------------------ |
-| latest  | :white_check_mark: |
+The project has no numbered releases. Only the latest commit on `main`, which
+is what is deployed, receives security fixes. See [SUPPORT.md](SUPPORT.md).
 
 ## Reporting a Vulnerability
 
-We take security vulnerabilities seriously. If you discover a security issue,
-please report it responsibly.
+**Do not report security vulnerabilities through public GitHub issues, pull
+requests, or discussions.**
 
-### How to Report
+Report privately by either:
 
-**Please do NOT report security vulnerabilities through public GitHub issues.**
-
-Instead, please report security vulnerabilities by:
-
-1. **GitHub Security Advisories**: Use the "Report a vulnerability" button in
-   the Security tab of this repository (preferred)
-
-2. **Email**: Send details to test@example.com
-
+1. **GitHub private vulnerability reporting** (preferred): Security tab →
+   *Report a vulnerability*
+   (<https://github.com/mike-throwaway/wtf-frontend-l3-20261212-144211/security/advisories/new>).
+2. **Email**: test@example.com
 
 ### What to Include
 
-Please include as much of the following information as possible:
+- Description of the issue and its impact (e.g. cross-site scripting,
+  dependency compromise, workflow injection)
+- Affected file(s), commit, or URL of the deployed page
+- Steps to reproduce, and a proof of concept if you have one
+- Browser and version, if relevant
 
-- Type of issue (e.g., buffer overflow, SQL injection, cross-site scripting)
-- Full paths of source file(s) related to the issue
-- Location of the affected source code (tag/branch/commit or direct URL)
-- Step-by-step instructions to reproduce the issue
-- Proof-of-concept or exploit code (if possible)
-- Impact of the issue
+## Response Timeline
 
-### Response Timeline
+| Step | Target |
+|------|--------|
+| Acknowledge receipt | Within 48 hours |
+| Initial assessment and status update | Within 7 days |
+| Fix deployed | Within 90 days, sooner for Critical/High severity |
 
-- **Initial Response**: Within 48 hours
-- **Status Update**: Within 7 days
-- **Resolution Target**: Within 90 days (depending on severity)
+## Coordinated Disclosure
 
-### Disclosure Policy
+- We confirm the issue, determine affected code, and prepare a fix privately.
+- We agree a disclosure date with you; by default, once the fix is deployed
+  and no later than 90 days after the report.
+- We publish a GitHub Security Advisory for the repository and credit you
+  unless you ask us not to.
 
-- We will acknowledge receipt of your report
-- We will work with you to understand and resolve the issue
-- We will keep you informed of our progress
-- We will credit you in the security advisory (unless you prefer otherwise)
+## Published Vulnerability Information
 
-## Security Updates
+Confirmed vulnerabilities are published as GitHub Security Advisories at
+<https://github.com/mike-throwaway/wtf-frontend-l3-20261212-144211/security/advisories>.
 
-Security updates will be released as patch versions and announced via:
-- GitHub Security Advisories
-- Release notes
+## Vulnerabilities in Dependencies (VEX)
 
-## Vulnerability Exploitability (VEX)
-
-When vulnerabilities are reported in our dependencies that do not affect this project,
-we will provide VEX (Vulnerability Exploitability eXchange) statements explaining why
-the vulnerability is not exploitable in our context.
-
-VEX statements will be published as:
-- GitHub Security Advisories with "not affected" status
-- VEX documents in this repository (when applicable)
-
-For more information about VEX, see:
-- [OpenVEX Specification](https://openvex.dev/)
-- [CISA VEX Guide](https://www.cisa.gov/resources-tools/resources/vulnerability-exploitability-exchange-vex-overview)
+When a vulnerability is reported in a dependency but does not affect this
+project (for example, the vulnerable code is not reachable from the app),
+we record a "not affected" statement with its justification as an
+[OpenVEX](https://openvex.dev/) document in `docs/vex/` in this repository.
+Remediation timelines for affected dependencies are in
+[docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).

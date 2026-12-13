@@ -1,58 +1,55 @@
 # Governance
 
-## Overview
+## Model
 
-This document describes the governance model for wtf-frontend-l3-20261212-144211.
-
+wtf-frontend uses a **BDFL** (benevolent dictator for life) model. The
+project lead makes final decisions on direction, scope, and what is merged.
 
 ## Roles
 
-### Maintainers
+### Project Lead (Maintainer)
 
-Maintainers are responsible for the overall direction and health of the project.
+Current: **@mlieberman85**
 
-TODO: No MAINTAINERS.md was found. List the current maintainers here, or add that file before linking to it.
+Responsibilities and permissions:
 
-
-See [CODEOWNERS](CODEOWNERS) for code review assignments.
-
+- Sets the project's direction and roadmap.
+- Reviews and merges pull requests; is the default code owner for every file
+  (see [CODEOWNERS](CODEOWNERS)).
+- Administers the repository: branch protection, GitHub Actions, GitHub Pages,
+  and secrets.
+- Receives and handles security reports as described in
+  [SECURITY.md](SECURITY.md).
+- Decides on releases and dependency updates, including Dependabot PRs.
 
 ### Contributors
 
-Anyone who contributes code, documentation, or other improvements to the project.
+Anyone who opens an issue or pull request.
+
+Responsibilities and permissions:
+
+- Follow [CONTRIBUTING.md](CONTRIBUTING.md), including its pull request
+  requirements.
+- Can open issues and pull requests; cannot push to `main` or merge.
 
 ## Decision Making
 
-- **Minor changes**: Can be merged by any maintainer after review
-- **Major changes**: Require discussion and consensus among maintainers
-- **Breaking changes**: Require announcement and community feedback period
+- **Routine changes** (bug fixes, dependency updates, docs): merged by the
+  project lead after review and passing checks.
+- **Significant changes** (new features, new dependencies, changes to how data
+  is stored): proposed in an issue first; the project lead decides after
+  discussion.
+- **Changes to this document or to security policy**: made by pull request
+  and decided by the project lead.
 
 ## Becoming a Maintainer
 
-Contributors who have made significant contributions may be invited to become
-maintainers. Criteria include:
-
-- Sustained contributions over time
-- Quality of contributions
-- Constructive participation in discussions
-- Alignment with project goals
-
-## Code of Conduct
-
-
-TODO: No CODE_OF_CONDUCT.md was found. Add a code of conduct before linking to it.
-
+The project lead may invite sustained, high-quality contributors to become
+maintainers. Doing so updates this file and [CODEOWNERS](CODEOWNERS) in the
+same pull request.
 
 ## Related Documents
 
-
-- [Security Policy](SECURITY.md)
-
-
 - [Contributing Guide](CONTRIBUTING.md)
-
-
-## Changes to Governance
-
-Significant changes to governance require consensus among maintainers and should
-be discussed openly before implementation.
+- [Security Policy](SECURITY.md)
+- [Support](SUPPORT.md)

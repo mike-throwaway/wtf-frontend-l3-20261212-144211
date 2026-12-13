@@ -1,0 +1,79 @@
+# .project/darnit.yaml - Darnit Extension
+#
+# Extension fields for security tooling (OpenSSF Baseline, etc.)
+# Standard CNCF .project fields are in project.yaml
+
+context:
+  security_contact: test@example.com
+  governance_model: bdfl
+  has_subprojects: false
+  maintainers:
+  - '@mlieberman85'
+  is_library: false
+  has_compiled_assets: false
+  license_type: apache-2.0
+  required_status_checks:
+  - access-control-checks
+  - deploy
+  - generate-summary
+  - verify-default-ruleset
+  - vulnerability-management-checks
+confirmations:
+  security_contact:
+    value_digest: sha256:cce878759375b6479cdf7131305e30163e3decec0da61df6840dafa3a747f3f2
+    confirmed_by: mlieberman
+    confirmed_at: '2026-12-12T22:55:20Z'
+    last_validated: '2026-12-12T22:55:20Z'
+  governance_model:
+    value_digest: sha256:438ee302564fdd5f9ea3a65c46796a07b14912b140ace8d5464a4a28921b72df
+    confirmed_by: mlieberman
+    confirmed_at: '2026-12-12T22:55:20Z'
+    last_validated: '2026-12-12T22:55:20Z'
+  has_subprojects:
+    value_digest: sha256:fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa
+    confirmed_by: mlieberman
+    confirmed_at: '2026-12-12T22:55:20Z'
+    last_validated: '2026-12-12T22:55:20Z'
+  maintainers:
+    value_digest: sha256:9e82c3eecf016219d5dbc6170ee20d43e561b15ad0bb9cba8a5f8caac31f3448
+    confirmed_by: mlieberman
+    confirmed_at: '2026-12-12T22:55:20Z'
+    last_validated: '2026-12-12T22:55:20Z'
+    basis:
+      value:
+      - '@mlieberman85'
+      origin:
+        kind: sieve_hint
+        method: Top contributors from git log; GitHub collaborators API (admin/maintain permissions)
+        confidence: 0.726923076923077
+  is_library:
+    value_digest: sha256:fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa
+    confirmed_by: mlieberman
+    confirmed_at: '2026-12-12T23:02:54Z'
+    last_validated: '2026-12-12T23:02:54Z'
+  has_compiled_assets:
+    value_digest: sha256:fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa
+    confirmed_by: mlieberman
+    confirmed_at: '2026-12-12T23:02:54Z'
+    last_validated: '2026-12-12T23:02:54Z'
+  license_type:
+    value_digest: sha256:ce0956e2a0986dae20f5c028b3b4d67f4b8eda4811a48c1a3673913409301023
+    confirmed_by: mlieberman
+    confirmed_at: '2026-12-12T23:02:54Z'
+    last_validated: '2026-12-12T23:02:54Z'
+  required_status_checks:
+    value_digest: sha256:18b0237545fe467b59a9654e74fe371851e24e96efb4c67007e1145652c857c2
+    confirmed_by: mlieberman
+    confirmed_at: '2026-12-12T23:02:54Z'
+    last_validated: '2026-12-12T23:02:54Z'
+    basis:
+      value:
+      - access-control-checks
+      - deploy
+      - generate-summary
+      - verify-default-ruleset
+      - vulnerability-management-checks
+      origin:
+        kind: sieve_hint
+        method: Checks seen on default branch
+        confidence: 0.63

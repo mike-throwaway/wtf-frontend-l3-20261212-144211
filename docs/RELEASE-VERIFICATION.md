@@ -1,28 +1,33 @@
 # Verifying Releases
 
-## Release Signature Verification
+## Current State
 
-All releases are signed to verify author identity and integrity.
+wtf-frontend does not publish versioned releases or downloadable artifacts.
+The only distributed output is the static site that
+`.github/workflows/deploy-to-pages.yaml` builds and deploys to GitHub Pages
+from `main`.
 
-### Verify with GitHub
+## Verifying What Is Deployed
 
-GitHub releases show a "Verified" badge when the release was created
-by an authorized repository collaborator.
+- **Source**: every deployment comes from a commit on `main`, which is
+  protected. Changes reach it only through a reviewed pull request with
+  passing required checks.
+- **Build provenance**: the Pages deployment for a given commit appears in the
+  repository's *Actions → Deploy static content to Pages* run history, which
+  records the commit SHA, the workflow file, and the uploaded artifact.
+- **Commit authorship**: GitHub shows a *Verified* badge on commits and merges
+  signed by a key registered to the author's account. Check the badge on the
+  merge commit for the deployed SHA.
+- **Source provenance**: `.github/workflows/compute_slsa_source.yml` computes
+  SLSA source attestations on each push to `main`.
 
-### Verify with Git Tags
+## If Releases Are Introduced
 
-Signed tags can be verified using:
+Any future release will be published as a signed Git tag, and its build
+artifacts will be attested with GitHub artifact attestations (Sigstore), so
+users can verify it with:
 
 ```bash
 git tag -v <tag-name>
+gh attestation verify <artifact> --repo mike-throwaway/wtf-frontend-l3-20261212-144211
 ```
-
-### Verify with Sigstore (if applicable)
-
-If releases are signed with Sigstore:
-
-```bash
-cosign verify-blob --bundle <release>.bundle <release-artifact>
-```
-
-For more information about Sigstore, see: https://www.sigstore.dev/
