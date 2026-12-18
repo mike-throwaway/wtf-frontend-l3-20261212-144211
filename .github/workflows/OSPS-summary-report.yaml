@@ -204,7 +204,7 @@ jobs:
         shell: bash
 
       - name: Create summary check
-        uses: actions/github-script@v6
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
